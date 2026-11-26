@@ -1,105 +1,146 @@
-# Daikin/Rotex - HPSU Dashboard
+**English** | [Deutsch](README.de.md) | [Italiano](README.it.md) | [Français](README.fr.md)
 
-Dieses Projekt stellt eine Home Assistant-Dashboard-Komponente bereit, die es ermöglicht, Informationen einer Daikin/Rotex HPSU Wärmepumpen übersichtlich darzustellen. Die Integration bietet eine benutzerfreundliche Benutzeroberfläche zur Überwachung von Leistungsparametern, Energieerzeugung und Umgebungsbedingungen. Die Komponente ist leicht anpassbar und kann in wenigen Schritten installiert werden.
+# Daikin/Rotex HPSU Dashboard
 
-<img src="https://github.com/user-attachments/assets/ee3f0226-8207-433d-90dc-95f7b17109de" alt="grafik" width="500" />
+A Home Assistant dashboard card that shows a Daikin/Rotex HPSU heat pump as a live schematic: refrigerant
+circuit, heating water, hot water tank and operating data at a glance. Values come from the ESPHome
+components for the CAN bus and the UART interface of the HPSU.
 
-# Anforderungen
+<img src="images/hpsu-dashboard.png" alt="HPSU Dashboard" width="800" />
 
-- Home Assistant: Version 2024.4 oder höher
-- HACS (Home Assistant Community Store): Installiert und konfiguriert
-- Anbindung an eine Daikin/Rotex HPSU Wärmepumpe: [ESP32 - ESPHome-Anbindung](https://github.com/Trunks1982/Daikin-Rotex-HPSU-CAN)
+## Features
 
-# Installation
+- Refrigerant circuit with compressor, fans, expansion valve, 4-way valve, subcooling and superheat
+- Heating circuit with circulation pump, flow rate, flow/return temperatures, bypass and water pressure
+- Hot water tank with temperature, setpoint, mixer and backup heater
+- Info box with error code, mode, thermal and electric power, COP and room temperatures (rows can be reordered)
+- Three layouts, adjustable colours, animations that can be switched off
+- Visual editor that assigns the sensors automatically from the CAN and UART devices
 
-1) Öffne die HACS-Integration in Home Assistant.
-2) Klicke rechts oben auf die drei Punkte und wähle **Benutzerdefinierte Repositorys**.
-3) Gib das Repository ein: https://github.com/wrfz/daikin-rotex-hpsu-dashboard und wähle die Kategorie **Dashboard** aus.
-4) Klicke auf Hinzufügen und installiere die Karte anschließend über die Benutzeroberfläche.
+## Requirements
 
-# Konfiguration
+- Home Assistant 2026.11 or newer
+- A Daikin/Rotex HPSU connected via ESPHome:
+  - CAN: [Daikin-Rotex-HPSU-CAN](https://github.com/Trunks1982/Daikin-Rotex-HPSU-CAN)
+  - UART (optional, for the refrigerant circuit values): [esphome-components](https://github.com/wrfz/esphome-components)
 
-Erstelle als nächstes ein hpsu-dashboard-card als ein Fullscreen - **Panel** mit der folgenden Konfiguration:
+## Installation
 
-    title: Home
-    views:
-      - title: Schema
-        path: hpsu_schema
-        type: panel
-        cards:
-          - type: custom:hpsu-dashboard-card
-            layout: glass-light
-            language: de # Überschreibt die Sprache in Home Assistant
-            entities:
-              ta: sensor.hpsu_can_aussentemperatur
-              ta2: sensor.hpsu_can_ta2
-              expansion_valve: sensor.hpsu_uart_expansionsventil
-              pressure_equalization: binary_sensor.hpsu_uart_druckausgleich
-              kondensat: sensor.hpsu_uart_temperatur_fl_ssigkeitsleitung
-              umwaelzpumpe: sensor.hpsu_can_umwaelzpumpe
-              umwaelzpumpe_an_aus: binary_sensor.hpsu_can_status_kesselpumpe
-              durchfluss: sensor.hpsu_can_durchfluss
-              ruecklauf_1: sensor.hpsu_can_ruecklauftemperatur_heizung
-              ruecklauf_2: sensor.hpsu_uart_r_cklauftemperatur
-              verdampfer: sensor.hpsu_uart_temperatur_lamellenw_rmetauscher
-              hot_gas: sensor.hpsu_uart_temperatur_nach_k_ltemittelverdichter
-              hot_gas_condenser: sensor.thermometer_hei_gas_am_kondensator
-              vorlauf_1: sensor.hpsu_can_heizkreis_vorlauf_tv
-              vorlauf_2: sensor.hpsu_uart_vorlauftemeratur_tv
-              vorlauf_soll: sensor.hpsu_can_vorlauf_soll
-              wasserdruck: sensor.hpsu_can_wasserdruck
-              vorlauf_bh_1: sensor.hpsu_can_vorlauftemperatur_heizung_tvbh
-              vorlauf_bh_2: sensor.hpsu_uart_vorlauftemeratur_tvbh
-              kompressor_an_aus: binary_sensor.hpsu_can_status_kompressor
-              luefter: sensor.hpsu_uart_ventilatordrehzahl
-              verdichter: sensor.hpsu_uart_kompressor_drehzahl
-              speicher: sensor.hpsu_can_warmwassertemperatur
-              speicher_soll: select.hpsu_can_t_ww_soll1
-              mischer: sensor.hpsu_can_dhw_mischer_position
-              bypass: sensor.hpsu_can_bpv
-              betriebsmodus: select.hpsu_can_betriebsmodus
-              betriebsart: sensor.hpsu_can_betriebsart
-              fehlercode: sensor.hpsu_can_fehlercode
-              thermische_leistung: sensor.hpsu_can_thermische_leistung
-              cop: sensor.hpsu_cop_clipped
-              spread: sensor.hpsu_can_spreizung
+1. Open the Marketplace in Home Assistant.
+2. Open the menu with the three dots at the top right and select **Custom repositories**.
+3. Enter `https://github.com/wrfz/daikin-rotex-hpsu-dashboard` and select the type **Dashboard**.
+4. Click **Add**, then install the card.
+5. Reload the browser (clear the cache if the card does not appear).
 
+## Setup
 
+The card is best used on a view of type **Panel**, so it fills the whole screen:
 
-## Layout
+1. Create a new view in the dashboard and set its type to **Panel (single card)**.
+2. Add the card **HPSU Dashboard**.
+3. In the editor, tab **Devices**, click **Load entities from devices** (see below).
+4. Check the assignment in the tab **Sensors** and add sensors from other sources (COP, electric power,
+   room temperature, …).
 
-Mit `layout` wählst du die Darstellung (auch im Karten-Editor ganz oben auswählbar):
+### Editor
 
-| Wert | Darstellung |
-|------|-------------|
-| `glass-dark` | modernes Glas-Layout, dunkel |
-| `glass-light` | modernes Glas-Layout, hell (Standard) |
-| `glass-petrol` | modernes Glas-Layout, Petrol |
+| Tab | Content |
+|-----|---------|
+| Appearance | Layout, animations, colours of background, boxes and text |
+| Devices | CAN and UART device, loading the sensors from the devices |
+| Sensors | Assignment of each value to an entity, grouped by function or by bus, with search. The rows of the info box can be reordered by dragging. |
 
-## Sensoren aus den Geräten übernehmen
+### Load entities from devices
 
-Im Karten-Editor, Reiter **Geräte**, setzt der Knopf **Sensoren aus Geräten übernehmen** die
-Sensoren der Karte auf die Entities der CAN- und UART-Geräte. Dafür liest die Karte die Manifeste
-der ESPHome-Komponenten ([CAN](https://github.com/Trunks1982/Daikin-Rotex-HPSU-CAN),
-[UART](https://github.com/wrfz/esphome-components); Firmware mit ESPHome 2026.1 oder neuer): Dienste
-`esphome.<knoten>_rotex_can_manifest` und `esphome.<knoten>_rotex_uart_manifest`. Das Manifest nennt
-zu jedem Wert der Komponente den Namen aus der YAML; über die Entity-Registry findet die Karte die
-Entity dazu, auch wenn ihre entity_id in Home Assistant umbenannt wurde.
+In the tab **Devices**, the button **Load entities from devices** sets the sensors of the card to the
+entities of the CAN and UART devices. The card reads the manifests of the ESPHome components (firmware
+built with ESPHome 2026.1 or newer) via the actions `esphome.<node>_rotex_can_manifest` and
+`esphome.<node>_rotex_uart_manifest`. The manifest names every value of the component as it is called in
+the YAML; the card finds the matching entity in the entity registry, even if its entity_id was renamed in
+Home Assistant.
 
-- Ist kein Gerät gewählt, ermittelt die Karte es: das Gerät, bei dem alle Entities des Manifests
-  vorkommen (bei mehreren gleichen Geräten das, dessen Name zum Knotennamen passt).
-- Jeder Wert, den das Manifest kennt, wird ersetzt, auch von Hand gewählte. Werte, die das Manifest
-  des Geräts nicht hat (z. B. in der YAML nicht konfiguriert), und Werte aus anderen Quellen (COP,
-  elektrische Leistung, Raum-Soll, …) bleiben unverändert.
-- Vor dem Übernehmen zeigt der Editor jede Änderung (alt → neu) zur Bestätigung.
+- If no device is selected, the card determines it: the device that has all entities of the manifest
+  (with several identical devices, the one whose name matches the node name).
+- Every value the manifest knows is replaced, including values chosen by hand. Values missing from the
+  device's manifest (e.g. not configured in the YAML) and values from other sources (COP, electric power,
+  room setpoint, …) stay unchanged.
+- Before anything is applied, the editor lists every change (old → new) for confirmation.
 
-# Entwicklung
+## Options
 
-Die Karte (`dist/hpsu-dashboard-card.js`) wird nicht eingecheckt, sondern gebaut:
+Everything can be set in the editor. The options in the card configuration:
+
+| Option | Description |
+|--------|-------------|
+| `layout` | `glass-light` (default), `glass-dark` or `glass-petrol` |
+| `language` | `de`, `en` or `it`. Without this option the card follows the Home Assistant language; for any other language it shows German. |
+| `animations` | `false` stops all animations (default: on) |
+| `background` | `show: false` hides the background; `color: [r, g, b]`, `opacity: 0–100` |
+| `box` | Text boxes: `fill: [r, g, b]`, `fill_opacity`, `border: [r, g, b]`, `border_opacity` |
+| `text` | `value_color: [r, g, b]`, `label_color: [r, g, b]` |
+| `can_device`, `uart_device` | Device IDs of the CAN and UART devices (set by the editor) |
+| `can_entities`, `uart_entities` | Value key → entity, see the table below |
+| `info_entities` | Rows of the info box as a list of `key` and `entity`; the order of the list is the order of the rows |
+
+Without `background`, `box` and `text`, the style of the layout applies.
+
+## Values
+
+| Key | Bus | Value |
+|-----|-----|-------|
+| `ta` | CAN | Outdoor temperature |
+| `ta2` | CAN | Outdoor temperature 2 |
+| `umwaelzpumpe` | CAN | Circulation pump (%) |
+| `umwaelzpumpe_an_aus` | CAN | Circulation pump on/off |
+| `durchfluss` | CAN | Flow rate (L/h) |
+| `ruecklauf` | CAN | Return temperature |
+| `vorlauf_1` | CAN | Flow temperature TV |
+| `vorlauf_bh_1` | CAN | Flow temperature TVBH |
+| `vorlauf_soll` | CAN | Flow setpoint |
+| `spread` | CAN | Spread flow/return |
+| `wasserdruck` | CAN | Water pressure |
+| `kompressor_an_aus` | CAN | Compressor on/off |
+| `speicher` | CAN | Hot water temperature |
+| `speicher_soll` | CAN | Hot water setpoint |
+| `mischer` | CAN | Hot water mixer (%) |
+| `bypass` | CAN | Bypass valve (%) |
+| `expansion_valve` | UART | Expansion valve (pls) |
+| `four_way_valve` | UART | 4-way valve |
+| `pressure_equalization` | UART | Pressure equalization |
+| `kondensat` | UART | Liquid line temperature |
+| `subcooling` | UART | Subcooling (K) |
+| `ruecklauf_2` | UART | Return temperature |
+| `verdampfer` | UART | Evaporator temperature |
+| `hot_gas` | UART | Hot gas temperature |
+| `discharge_superheat` | UART | Discharge superheat (K) |
+| `saturation_temp` | UART | Saturation temperature |
+| `refrigerant_pressure` | UART | Refrigerant pressure |
+| `vorlauf_2` | UART | Flow temperature TV |
+| `vorlauf_bh_2` | UART | Flow temperature TVBH |
+| `luefter` | UART | Fan speed |
+| `verdichter` | UART | Compressor speed |
+| `hot_gas_condenser` | – | Hot gas at the condenser (external sensor) |
+| `buh_power` | – | Backup heater power |
+| `fehlercode` | CAN | Error code (info box) |
+| `betriebsmodus` | CAN | Mode (info box) |
+| `betriebsart` | CAN | Mode of operation (info box) |
+| `thermische_leistung` | CAN | Thermal power (info box) |
+| `el_power` | – | Electric power (info box) |
+| `cop` | – | COP (info box) |
+| `t_room_is` | – | Room temperature (info box) |
+| `room_setpoint` | – | Room setpoint (info box) |
+
+Values with bus "–" come from other sources (e.g. an energy meter or a template sensor). Where CAN and UART
+deliver the same value (flow, return), the card shows both.
+
+## Development
+
+The card (`dist/hpsu-dashboard-card.js`) is not committed but built:
 
     npm ci
-    npx parcel build        # oder: npx parcel watch
+    npx parcel build        # or: npx parcel watch
 
-Die Layouts (`dist/*.svg`) sind Quellen und liegen im Repository.
+The layouts (`dist/*.svg`) are sources and live in the repository.
 
-Bei jedem Push und jedem Pull Request baut die Pipeline die Karte (`.github/workflows/build.yml`).
+On every push and pull request the pipeline builds the card (`.github/workflows/build.yml`). Pushing a tag
+creates a draft release with the card and the layouts as assets (`.github/workflows/release.yml`).
