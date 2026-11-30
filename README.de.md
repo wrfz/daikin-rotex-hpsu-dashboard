@@ -2,6 +2,14 @@
 
 # Daikin/Rotex HPSU Dashboard
 
+> [!CAUTION]
+> **Dieses Dashboard wird nicht mehr weiterentwickelt.** Der Nachfolger ist die Home-Assistant-Integration
+> **[Daikin Heat Pump Control](https://github.com/wrfz/daikin-heat-pump-control)**: Sie bringt das Dashboard als Panel und als Card mit, liest und
+> schreibt die Wärmepumpe selbst über CAN und UART und braucht keine eigenen ESPHome-Komponenten mehr.
+> Die [Migrationsanleitung](https://github.com/wrfz/daikin-heat-pump-control/blob/main/docs/migration.de.md) übernimmt den Verlauf der
+> Entities. Dieses Dashboard funktioniert weiter wie bisher, bekommt aber keine Updates oder
+> Fehlerbehebungen mehr.
+
 Eine Dashboard-Karte für Home Assistant, die eine Daikin/Rotex HPSU-Wärmepumpe als Live-Schema zeigt:
 Kältekreis, Heizwasser, Warmwasserspeicher und Betriebsdaten auf einen Blick. Die Werte kommen von den
 ESPHome-Komponenten für den CAN-Bus und die UART-Schnittstelle der HPSU.

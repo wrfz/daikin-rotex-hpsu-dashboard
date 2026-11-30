@@ -2,6 +2,13 @@
 
 # Daikin/Rotex HPSU Dashboard
 
+> [!CAUTION]
+> **Questa dashboard non è più sviluppata.** Il suo successore è l'integrazione per Home Assistant
+> **[Daikin Heat Pump Control](https://github.com/wrfz/daikin-heat-pump-control)**: fornisce la dashboard come pannello e come card, legge e
+> scrive da sola la pompa di calore tramite CAN e UART e non richiede più componenti ESPHome propri. La
+> [guida alla migrazione](https://github.com/wrfz/daikin-heat-pump-control/blob/main/docs/migration.it.md) mantiene lo storico delle entità.
+> Questa dashboard continua a funzionare così com'è, ma non riceve più aggiornamenti né correzioni.
+
 Una card per le dashboard di Home Assistant che mostra una pompa di calore Daikin/Rotex HPSU come schema in
 tempo reale: circuito frigorifero, acqua di riscaldamento, accumulo dell'acqua calda e dati di
 funzionamento a colpo d'occhio. I valori provengono dai componenti ESPHome per il bus CAN e l'interfaccia
