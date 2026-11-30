@@ -3,11 +3,15 @@
 # Daikin/Rotex HPSU Dashboard
 
 > [!CAUTION]
-> **This dashboard is no longer developed.** Its successor is the Home Assistant integration
-> **[Daikin Heat Pump Control](https://github.com/wrfz/daikin-heat-pump-control)**: it brings the dashboard as a panel and as a card, reads and
-> writes the heat pump over CAN and UART by itself and needs no separate ESPHome components. The
+> ### This dashboard is no longer developed
+>
+> Its successor is the Home Assistant integration **[Daikin Heat Pump Control](https://github.com/wrfz/daikin-heat-pump-control)**. It brings
+> the dashboard as a panel and as a card and reads and writes the heat pump over CAN and UART itself;
+> the ESP32 only runs a small bridge firmware instead of the previous ESPHome components. The
 > [migration guide](https://github.com/wrfz/daikin-heat-pump-control/blob/main/docs/migration.md) keeps the history of the entities. This
 > dashboard keeps working as it is, but it gets no more updates or fixes.
+
+<br>
 
 A Home Assistant dashboard card that shows a Daikin/Rotex HPSU heat pump as a live schematic: refrigerant
 circuit, heating water, hot water tank and operating data at a glance. Values come from the ESPHome

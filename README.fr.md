@@ -3,12 +3,16 @@
 # Daikin/Rotex HPSU Dashboard
 
 > [!CAUTION]
-> **Ce tableau de bord n'est plus développé.** Son successeur est l'intégration Home Assistant
-> **[Daikin Heat Pump Control](https://github.com/wrfz/daikin-heat-pump-control)** : elle fournit le tableau de bord sous forme de panneau et de
-> carte, lit et écrit elle-même la pompe à chaleur par CAN et UART et ne nécessite plus de composants
-> ESPHome propres. Le [guide de migration](https://github.com/wrfz/daikin-heat-pump-control/blob/main/docs/migration.fr.md) conserve
-> l'historique des entités. Ce tableau de bord continue de fonctionner tel quel, mais ne reçoit plus
-> de mises à jour ni de corrections.
+> ### Ce tableau de bord n'est plus développé
+>
+> Son successeur est l'intégration Home Assistant **[Daikin Heat Pump Control](https://github.com/wrfz/daikin-heat-pump-control)**. Elle fournit
+> le tableau de bord sous forme de panneau et de carte et lit et écrit elle-même la pompe à chaleur par
+> CAN et UART ; l'ESP32 n'exécute plus qu'un petit firmware bridge à la place des anciens composants
+> ESPHome. Le [guide de migration](https://github.com/wrfz/daikin-heat-pump-control/blob/main/docs/migration.fr.md) conserve l'historique des
+> entités. Ce tableau de bord continue de fonctionner tel quel, mais ne reçoit plus de mises à jour ni
+> de corrections.
+
+<br>
 
 Une carte de tableau de bord pour Home Assistant qui affiche une pompe à chaleur Daikin/Rotex HPSU sous
 forme de schéma en temps réel : circuit frigorifique, eau de chauffage, ballon d'eau chaude et données de
